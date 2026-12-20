@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build output
+build/
+dist/
+
+# Local files
+.env
+.DS_Store
+Thumbs.db
+StegoTool_output/
+
+# Legacy pre-1.0 code kept locally; superseded by stegotool/
+modules/
