@@ -1,6 +1,6 @@
-# StegoTool
+# PlaneSight
 
-[![CI](https://github.com/Alphwarde/StegoTool/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/StegoTool/actions/workflows/ci.yml)
+[![CI](https://github.com/Alphwarde/PlaneSight/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/PlaneSight/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -38,7 +38,7 @@ You need Python 3.10+. Nothing else - dependencies are installed automatically.
 ```
 
 `run.sh` offers to install `python3`, `pip`, `venv` and `tkinter` through your package manager
-(apt, dnf, pacman, zypper, brew). Set `STEGOTOOL_YES=1` to skip the prompts.
+(apt, dnf, pacman, zypper, brew). Set `PLANESIGHT_YES=1` to skip the prompts.
 
 **Anywhere**
 
@@ -47,14 +47,14 @@ python run.py              # open the GUI
 python run.py image.png    # open the GUI with an image loaded
 ```
 
-If the system Python refuses to install packages (PEP 668 "externally managed"), StegoTool
+If the system Python refuses to install packages (PEP 668 "externally managed"), PlaneSight
 falls back to `--user` and then to a private `.venv` and relaunches inside it.
 
 Or install it as a package:
 
 ```sh
 pip install .
-stegotool --help
+planesight --help
 ```
 
 ### Optional external tools
@@ -71,16 +71,16 @@ Only your OS package manager is used; nothing is downloaded from other places.
 ## Command line
 
 ```sh
-stegotool scan examples/demo_ctf.png                 # full analysis report
-stegotool scan photo.jpg --no-external -o report.txt
-stegotool decode examples/demo_header.png            # StegoTool-format payload
-stegotool decode img.png --mode raw --bits 1 --channels RGB --bit-order msb
-stegotool encode cover.png out.png --text "meet at dawn" --bits 2
-stegotool encode cover.png out.png --file secret.zip
-stegotool planes img.png planes/                     # save all bit planes as PNGs
+planesight scan examples/demo_ctf.png                 # full analysis report
+planesight scan photo.jpg --no-external -o report.txt
+planesight decode examples/demo_header.png            # PlaneSight-format payload
+planesight decode img.png --mode raw --bits 1 --channels RGB --bit-order msb
+planesight encode cover.png out.png --text "meet at dawn" --bits 2
+planesight encode cover.png out.png --file secret.zip
+planesight planes img.png planes/                     # save all bit planes as PNGs
 ```
 
-Output files are written to `~/StegoTool_output` (override with `STEGOTOOL_OUTPUT`).
+Output files are written to `~/PlaneSight_output` (override with `PLANESIGHT_OUTPUT`).
 
 ## How the hidden data is laid out
 
@@ -97,8 +97,8 @@ Always save results as PNG/BMP/TIFF - JPEG compression destroys LSB data, and `e
 
 | File | What is hidden |
 | --- | --- |
-| `demo_header.png` | a message in StegoTool's own format - `stegotool decode` prints it |
-| `demo_ctf.png` | a CTF-style flag in the LSBs plus a ZIP appended after the PNG - `stegotool scan` finds both |
+| `demo_header.png` | a message in PlaneSight's own format - `planesight decode` prints it |
+| `demo_ctf.png` | a CTF-style flag in the LSBs plus a ZIP appended after the PNG - `planesight scan` finds both |
 
 ## Upgrade note
 
@@ -114,7 +114,7 @@ ruff check .
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Build a standalone executable with
-`pyinstaller StegoTool.spec`.
+`pyinstaller PlaneSight.spec`.
 
 ## Responsible use
 

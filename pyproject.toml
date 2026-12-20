@@ -3,14 +3,14 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "stegotool"
+name = "planesight"
 dynamic = ["version"]
 description = "All-in-one steganography analysis and encoding toolkit: LSB, bit planes, appended data, stereograms, zsteg/binwalk/steghide integration."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "StegoTool contributors" }]
+authors = [{ name = "PlaneSight contributors" }]
 keywords = ["steganography", "ctf", "forensics", "lsb", "zsteg", "stegsolve", "aperisolve", "security"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -34,16 +34,16 @@ dependencies = ["numpy>=1.24", "Pillow>=10.0"]
 dev = ["pytest>=8", "ruff>=0.5", "pyinstaller>=6"]
 
 [project.scripts]
-stegotool = "stegotool.cli:main"
+planesight = "planesight.cli:main"
 
 [project.gui-scripts]
-stegotool-gui = "stegotool.cli:main"
+planesight-gui = "planesight.cli:main"
 
 [tool.setuptools]
-packages = ["stegotool"]
+packages = ["planesight"]
 
 [tool.setuptools.dynamic]
-version = { attr = "stegotool.__version__" }
+version = { attr = "planesight.__version__" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

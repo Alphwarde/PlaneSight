@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from stegotool import lsb
+from planesight import lsb
 
 
 def reference_encode(image, payload, n, channels):

@@ -12,10 +12,10 @@ def app():
         root = tk.Tk()
     except tk.TclError as exc:  # no display (headless CI without xvfb)
         pytest.skip(f"no display: {exc}")
-    from stegotool.app import StegoToolApp
+    from planesight.app import PlaneSightApp
 
     errors = []
-    ui = StegoToolApp(root)
+    ui = PlaneSightApp(root)
     root.report_callback_exception = lambda *a: errors.append(a)
     ui.errors = errors
     yield ui

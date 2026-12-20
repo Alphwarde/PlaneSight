@@ -2,7 +2,7 @@
 
 ## 1.0.0
 
-- Rewritten as the `stegotool` package; OpenCV, SciPy, PyWavelets and scikit-image are no longer needed - only numpy and Pillow.
+- Rewritten as the `planesight` package; OpenCV, SciPy, PyWavelets and scikit-image are no longer needed - only numpy and Pillow.
 - Automatic dependency install on first run (pip, with `--user` and private `.venv` fallbacks); `run.bat` and `run.sh` launchers.
 - `install-tools` command for the optional external tools.
 - Channels are now true RGB (the old version used BGR); matches zsteg and StegSolve.

@@ -4,4 +4,4 @@ about: Suggest an idea
 labels: enhancement
 ---
 
-**What would you like StegoTool to do, and why?**
+**What would you like PlaneSight to do, and why?**

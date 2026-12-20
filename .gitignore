@@ -17,7 +17,7 @@ dist/
 .env
 .DS_Store
 Thumbs.db
-StegoTool_output/
+PlaneSight_output/
 
-# Legacy pre-1.0 code kept locally; superseded by stegotool/
+# Legacy pre-1.0 code kept locally; superseded by planesight/
 modules/

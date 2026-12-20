@@ -130,13 +130,13 @@ def build_plan(system: str | None = None, which=shutil.which, installed=None) ->
                 plan.notes.append(
                     "steghide / binwalk / stegseek are Linux tools. Enable WSL once "
                     "(admin PowerShell: wsl --install -d Ubuntu, then reboot) and re-run "
-                    "this command - StegoTool will then use them automatically.")
+                    "this command - PlaneSight will then use them automatically.")
     return plan
 
 
 def run(assume_yes: bool = False, dry_run: bool = False) -> int:
     plan = build_plan()
-    print(f"StegoTool - optional tool installer ({plan.system}, {platform.platform()})\n")
+    print(f"PlaneSight - optional tool installer ({plan.system}, {platform.platform()})\n")
     for note in plan.notes:
         print(f"  note: {note}")
     if not plan.steps:

@@ -1,4 +1,4 @@
-"""Command-line entry point: ``stegotool`` (GUI by default) plus headless sub-commands."""
+"""Command-line entry point: ``planesight`` (GUI by default) plus headless sub-commands."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ COMMANDS = ("gui", "scan", "decode", "encode", "planes", "check", "install-tools
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="stegotool",
-        description="StegoTool - steganography analysis and encoding. "
+        prog="planesight",
+        description="PlaneSight - steganography analysis and encoding. "
                     "Run without arguments (or with an image path) to open the GUI.")
-    p.add_argument("--version", action="version", version=f"StegoTool {__version__}")
+    p.add_argument("--version", action="version", version=f"PlaneSight {__version__}")
     sub = p.add_subparsers(dest="command", metavar="command")
 
     g = sub.add_parser("gui", help="open the graphical interface")
@@ -33,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("--bits", type=int, default=1, help="LSBs per channel, 1-8 (default 1)")
     d.add_argument("--channels", default="RGB", help="channel order, e.g. RGB, BGR, R, A (default RGB)")
     d.add_argument("--mode", choices=("header", "raw"), default="header",
-                   help="header = StegoTool format, raw = plain bit stream like zsteg (default header)")
+                   help="header = PlaneSight format, raw = plain bit stream like zsteg (default header)")
     d.add_argument("--bit-order", choices=("msb", "lsb"), default="msb", help="raw mode bit packing")
     d.add_argument("--scan", choices=("row", "col"), default="row", help="raw mode: row=xy, col=yx")
     d.add_argument("--max-bytes", type=int, default=0, help="raw mode: stop after N bytes (0 = all)")
@@ -141,7 +141,7 @@ def _cmd_planes(args) -> int:
 
 def _cmd_check(_args) -> int:
     from . import bootstrap, external
-    _out(f"StegoTool {__version__}\n")
+    _out(f"PlaneSight {__version__}\n")
     _out(f"Python    {sys.version.split()[0]} ({sys.executable})\n")
     for module, (_spec, dist, _minimum) in bootstrap.REQUIREMENTS.items():
         try:

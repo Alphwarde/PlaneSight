@@ -22,5 +22,5 @@ def smooth_image():
 
 @pytest.fixture
 def tmp_output(tmp_path, monkeypatch):
-    monkeypatch.setenv("STEGOTOOL_OUTPUT", str(tmp_path / "out"))
+    monkeypatch.setenv("PLANESIGHT_OUTPUT", str(tmp_path / "out"))
     return tmp_path / "out"

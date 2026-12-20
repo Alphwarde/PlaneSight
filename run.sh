@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# StegoTool launcher for Linux and macOS.
+# PlaneSight launcher for Linux and macOS.
 # Makes sure Python 3.10+, pip and tkinter exist (offering to install them with your package
 # manager), then runs run.py, which installs the Python libraries automatically.
 #
 #   ./run.sh                 open the GUI
 #   ./run.sh scan img.png    headless commands work too
-#   STEGOTOOL_YES=1 ./run.sh install everything without asking
+#   PLANESIGHT_YES=1 ./run.sh install everything without asking
 set -u
 cd "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")" || exit 1
 
@@ -53,16 +53,16 @@ install_pkgs() { # install_pkgs <why> <packages...>
   local why="$1"; shift
   local pm; pm="$(detect_pm)"
   if [ -z "$pm" ] || [ "$#" -eq 0 ]; then
-    echo "StegoTool needs $why, and no supported package manager was found. Please install it manually."
+    echo "PlaneSight needs $why, and no supported package manager was found. Please install it manually."
     return 1
   fi
-  echo "StegoTool needs $why. This will run: ${SUDO:+$SUDO }$pm install $*"
-  if [ "${STEGOTOOL_YES:-}" != "1" ]; then
+  echo "PlaneSight needs $why. This will run: ${SUDO:+$SUDO }$pm install $*"
+  if [ "${PLANESIGHT_YES:-}" != "1" ]; then
     if [ -t 0 ]; then
       read -r -p "Proceed? [y/N] " answer
       case "$answer" in y | Y | yes | YES) ;; *) echo "Skipped."; return 1 ;; esac
     else
-      echo "Not interactive - re-run with STEGOTOOL_YES=1 to allow it."
+      echo "Not interactive - re-run with PLANESIGHT_YES=1 to allow it."
       return 1
     fi
   fi

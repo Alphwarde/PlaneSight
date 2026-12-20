@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from stegotool import bit_planes, imaging, stereogram
+from planesight import bit_planes, imaging, stereogram
 
 # ── bit planes ───────────────────────────────────────────────────────────────
 

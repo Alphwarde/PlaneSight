@@ -1,5 +1,5 @@
 @echo off
-rem StegoTool launcher for Windows.
+rem PlaneSight launcher for Windows.
 rem Finds Python 3.10+ (offers to install it with winget if missing), then runs run.py,
 rem which installs the Python libraries automatically on first start.
 setlocal EnableExtensions
@@ -33,7 +33,7 @@ if not defined PYCMD (
 set "RC=%ERRORLEVEL%"
 if not "%RC%"=="0" (
     echo.
-    echo StegoTool exited with code %RC%.
+    echo PlaneSight exited with code %RC%.
     pause
 )
 exit /b %RC%

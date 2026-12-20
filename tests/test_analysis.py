@@ -6,7 +6,7 @@ import zlib
 import numpy as np
 from PIL import Image
 
-from stegotool import analysis
+from planesight import analysis
 
 
 def png_bytes(arr):

@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from stegotool import cli, lsb, report
-from stegotool.imaging import load_image
+from planesight import cli, lsb, report
+from planesight.imaging import load_image
 
 
 @pytest.fixture
@@ -93,6 +93,6 @@ def test_version_and_check(capsys):
 def test_example_images_decode():
     import os
     here = os.path.join(os.path.dirname(__file__), "..", "examples")
-    assert lsb.decode(load_image(os.path.join(here, "demo_header.png"))).startswith(b"StegoTool works!")
+    assert lsb.decode(load_image(os.path.join(here, "demo_header.png"))).startswith(b"PlaneSight works!")
     results = lsb.scan_all(load_image(os.path.join(here, "demo_ctf.png")))
     assert "flag{lsb_hides_in_plain_sight}" in results[0]["preview"]

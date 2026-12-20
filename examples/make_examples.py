@@ -2,7 +2,7 @@
 
     python examples/make_examples.py
 
-demo_header.png   text hidden with StegoTool itself      -> stegotool decode demo_header.png
+demo_header.png   text hidden with PlaneSight itself      -> planesight decode demo_header.png
 demo_ctf.png      CTF-style: headerless LSB flag in b1,rgb,msb,xy, plus a ZIP appended after IEND
 """
 
@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from stegotool import lsb  # noqa: E402
+from planesight import lsb  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -34,7 +34,7 @@ def cover(w=640, h=420, seed=7) -> np.ndarray:
 def main() -> None:
     base = cover()
 
-    stego = lsb.encode(base, b"StegoTool works! The secret is: banana", 1, "RGB")
+    stego = lsb.encode(base, b"PlaneSight works! The secret is: banana", 1, "RGB")
     Image.fromarray(stego).save(os.path.join(HERE, "demo_header.png"))
 
     flag = b"flag{lsb_hides_in_plain_sight}"

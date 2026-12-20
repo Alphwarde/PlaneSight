@@ -8,4 +8,4 @@ labels: bug
 
 **Steps to reproduce** (command or GUI steps, and a sample image if you can share one)
 
-**Output of `stegotool check`**
+**Output of `planesight check`**

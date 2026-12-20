@@ -1,4 +1,4 @@
-"""Regenerate stegotool/_english.py - a tiny English letter-bigram model.
+"""Regenerate planesight/_english.py - a tiny English letter-bigram model.
 
 The model is built from the prose in Python's own documentation (pydoc_data.topics) and
 stores only 28x28 integer log-probabilities (no text). It lets the LSB scanner tell real
@@ -13,7 +13,7 @@ import pydoc_data.topics as topics
 import re
 
 SYMBOLS = 28  # a-z, space, other
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stegotool", "_english.py")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "planesight", "_english.py")
 
 
 def to_symbols(text: str):

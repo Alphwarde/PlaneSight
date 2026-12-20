@@ -21,8 +21,8 @@ STEGHIDE_FORMATS = ("JPEG", "BMP", "WAV", "AU")
 # ── output folder ────────────────────────────────────────────────────────────
 
 def output_dir(sub: str | None = None) -> Path:
-    """Folder where extracted files are written (``~/StegoTool_output`` by default)."""
-    base = Path(os.environ.get("STEGOTOOL_OUTPUT") or (Path.home() / "StegoTool_output"))
+    """Folder where extracted files are written (``~/PlaneSight_output`` by default)."""
+    base = Path(os.environ.get("PLANESIGHT_OUTPUT") or (Path.home() / "PlaneSight_output"))
     path = base / sub if sub else base
     path.mkdir(parents=True, exist_ok=True)
     return path
@@ -123,14 +123,14 @@ def tool_status_report() -> str:
         return "\n".join(lines)
     lines += [
         "Install the missing ones automatically with:",
-        "    python run.py --install-tools        (or:  stegotool install-tools)",
+        "    python run.py --install-tools        (or:  planesight install-tools)",
         "",
     ]
     if IS_WINDOWS:
         lines += [
             "Windows notes:",
             "  * steghide / stegseek / binwalk are Linux tools. Install WSL once and",
-            "    StegoTool will use them automatically:  wsl --install -d Ubuntu",
+            "    PlaneSight will use them automatically:  wsl --install -d Ubuntu",
             "  * exiftool:  winget install -e --id OliverBetz.ExifTool",
         ]
     else:

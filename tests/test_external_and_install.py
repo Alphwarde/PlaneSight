@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from stegotool import bootstrap, external, tools_installer
+from planesight import bootstrap, external, tools_installer
 
 
 def test_wsl_path_conversion():

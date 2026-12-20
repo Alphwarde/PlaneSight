@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Build a single-file GUI executable:   pyinstaller StegoTool.spec
-# The result lands in dist/StegoTool(.exe). Works on Windows and Linux (build on each OS).
+# Build a single-file GUI executable:   pyinstaller PlaneSight.spec
+# The result lands in dist/PlaneSight(.exe). Works on Windows and Linux (build on each OS).
 
 a = Analysis(
     ['run.py'],
@@ -23,7 +23,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='StegoTool',
+    name='PlaneSight',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

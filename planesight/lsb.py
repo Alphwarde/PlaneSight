@@ -370,7 +370,7 @@ def _channel_sets(arr: np.ndarray) -> list[str]:
 
 
 def scan_header(image, max_bits: int = 4) -> list[dict]:
-    """Try to decode a StegoTool-format payload with every common configuration."""
+    """Try to decode a PlaneSight-format payload with every common configuration."""
     arr = as_array(image)
     out, seen = [], set()
     for n in range(1, max_bits + 1):

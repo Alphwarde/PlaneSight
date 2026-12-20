@@ -122,11 +122,11 @@ def open_folder(path) -> None:
 #  Application
 # ══════════════════════════════════════════════════════════════════════════════
 
-class StegoToolApp:
+class PlaneSightApp:
     def __init__(self, root: tk.Tk, initial_image: str | None = None):
         self.root = root
         init_fonts(root)
-        root.title(f"StegoTool {__version__}")
+        root.title(f"PlaneSight {__version__}")
         root.configure(bg=BG)
         sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
         w, h = min(1320, sw - 60), min(880, sh - 90)
@@ -221,7 +221,7 @@ class StegoToolApp:
         title = tk.Frame(hdr, bg=BG)
         title.pack(side=tk.LEFT)
         tk.Label(title, text=">>", font=(FONT_H[0], 18, "bold"), fg=NEON_G, bg=BG).pack(side=tk.LEFT)
-        tk.Label(title, text=" StegoTool", font=(FONT_H[0], 20, "bold"), fg=NEON_B, bg=BG).pack(side=tk.LEFT)
+        tk.Label(title, text=" PlaneSight", font=(FONT_H[0], 20, "bold"), fg=NEON_B, bg=BG).pack(side=tk.LEFT)
         tk.Label(title, text=" _", font=(FONT_H[0], 20, "bold"), fg=NEON_P, bg=BG).pack(side=tk.LEFT)
         neo_button(hdr, "[ OPEN IMAGE ]", self._open_image, width=16, color=NEON_G).pack(side=tk.RIGHT, padx=6)
         self.path_label = tk.Label(hdr, text="no file loaded  (Ctrl+O)", font=FONT_S, fg=FG_DIM, bg=BG)
@@ -307,7 +307,7 @@ class StegoToolApp:
 
     def _check_image(self) -> bool:
         if self.image is None or self.image_path is None:
-            messagebox.showwarning("StegoTool", "Load an image first (Ctrl+O).")
+            messagebox.showwarning("PlaneSight", "Load an image first (Ctrl+O).")
             return False
         return True
 
@@ -396,7 +396,7 @@ class StegoToolApp:
         self._analyze_text.see(tk.END)
 
     def _out_welcome(self):
-        self._out(">> StegoTool analysis console\n\n", "header")
+        self._out(">> PlaneSight analysis console\n\n", "header")
         self._out("Load an image (Ctrl+O), then:\n", "dim")
         self._out("  [FULL ANALYSIS]  ", "success")
         self._out("EXIF, appended data, strings, signatures, statistics, zsteg-style LSB scan\n")
@@ -416,7 +416,7 @@ class StegoToolApp:
     def _save_report(self):
         text = self._analyze_text.get("1.0", tk.END).strip()
         if not text:
-            messagebox.showinfo("StegoTool", "The console is empty.")
+            messagebox.showinfo("PlaneSight", "The console is empty.")
             return
         initial = report.default_report_name(self.image_path) if self.image_path else "report.txt"
         path = filedialog.asksaveasfilename(title="Save report", initialfile=initial,
@@ -565,7 +565,7 @@ class StegoToolApp:
     def _bp_save(self):
         array = self._bp_result_panel.array
         if array is None:
-            messagebox.showwarning("StegoTool", "Nothing to save yet.")
+            messagebox.showwarning("PlaneSight", "Nothing to save yet.")
             return
         path = filedialog.asksaveasfilename(title="Save view", defaultextension=".png",
                                             filetypes=[("PNG", "*.png"), ("BMP", "*.bmp")])
@@ -672,7 +672,7 @@ class StegoToolApp:
                 with open(self._enc_file_path, "rb") as fh:
                     payload = fh.read()
         except (ValueError, OSError) as exc:
-            messagebox.showwarning("StegoTool", str(exc))
+            messagebox.showwarning("PlaneSight", str(exc))
             return
         image = self.image
 
@@ -686,7 +686,7 @@ class StegoToolApp:
 
     def _save_stego(self):
         if self._enc_stego_img is None:
-            messagebox.showwarning("StegoTool", "Encode something first.")
+            messagebox.showwarning("PlaneSight", "Encode something first.")
             return
         path = filedialog.asksaveasfilename(title="Save stego image", defaultextension=".png",
                                             filetypes=[("PNG", "*.png"), ("BMP", "*.bmp")])
@@ -711,7 +711,7 @@ class StegoToolApp:
         r1 = tk.Frame(top, bg=BG)
         r1.pack(fill=tk.X, pady=3)
         neo_label(r1, "Mode:", fg=FG_DIM).pack(side=tk.LEFT)
-        neo_radio(r1, "StegoTool format (length header)", self._dec_mode, "header").pack(side=tk.LEFT, padx=6)
+        neo_radio(r1, "PlaneSight format (length header)", self._dec_mode, "header").pack(side=tk.LEFT, padx=6)
         neo_radio(r1, "Raw bit stream (zsteg-style)", self._dec_mode, "raw").pack(side=tk.LEFT, padx=6)
 
         r2 = tk.Frame(top, bg=BG)
@@ -762,7 +762,7 @@ class StegoToolApp:
         try:
             mode, n, channels, order, scan, max_bytes = self._dec_params()
         except ValueError as exc:
-            messagebox.showwarning("StegoTool", str(exc))
+            messagebox.showwarning("PlaneSight", str(exc))
             return
         image = self.image
 
@@ -829,7 +829,7 @@ class StegoToolApp:
 
     def _save_extracted(self):
         if not self._dec_raw:
-            messagebox.showwarning("StegoTool", "Nothing to save yet - run DECODE first.")
+            messagebox.showwarning("PlaneSight", "Nothing to save yet - run DECODE first.")
             return
         path = filedialog.asksaveasfilename(title="Save extracted data", defaultextension=".bin",
                                             filetypes=[("All files", "*.*"), ("Text", "*.txt"), ("Binary", "*.bin")])
@@ -897,7 +897,7 @@ class StegoToolApp:
             pw = int(self._stereo_pw.get() or 100)
             shift = int(self._stereo_shift.get() or 0)
         except ValueError:
-            messagebox.showwarning("StegoTool", "Pattern width and shift must be whole numbers.")
+            messagebox.showwarning("PlaneSight", "Pattern width and shift must be whole numbers.")
             return
         mode, image = self._stereo_mode.get(), self.image
         depth_src, method = self._stereo_depth.get(), self._stereo_reveal.get()
@@ -917,7 +917,7 @@ class StegoToolApp:
 
     def _save_stereo(self):
         if self._stereo_result is None:
-            messagebox.showwarning("StegoTool", "Nothing to save yet.")
+            messagebox.showwarning("PlaneSight", "Nothing to save yet.")
             return
         path = filedialog.asksaveasfilename(title="Save result", defaultextension=".png",
                                             filetypes=[("PNG", "*.png"), ("BMP", "*.bmp")])
@@ -928,5 +928,5 @@ class StegoToolApp:
 def run_gui(initial_image: str | None = None) -> None:
     _enable_dpi_awareness()
     root = tk.Tk()
-    StegoToolApp(root, initial_image)
+    PlaneSightApp(root, initial_image)
     root.mainloop()

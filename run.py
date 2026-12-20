@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launcher: installs missing Python libraries automatically, then starts StegoTool.
+"""Launcher: installs missing Python libraries automatically, then starts PlaneSight.
 
     python run.py                  open the GUI
     python run.py image.png        open the GUI with an image loaded
@@ -9,7 +9,7 @@
 
 import sys
 
-from stegotool import bootstrap
+from planesight import bootstrap
 
 
 def main() -> int:
@@ -24,7 +24,7 @@ def main() -> int:
     if not headless_help:
         bootstrap.ensure(require_tk=wants_gui)
 
-    from stegotool.cli import main as cli_main
+    from planesight.cli import main as cli_main
     return cli_main(sys.argv[1:])
 
 
