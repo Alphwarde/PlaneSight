@@ -25,7 +25,7 @@ jobs:
         run: |
           cd dist
           if [ "$RUNNER_OS" = "Windows" ]; then 7z a ../PlaneSight-windows.zip . ; else tar czf ../PlaneSight-linux.tar.gz . ; fi
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: |
             PlaneSight-windows.zip
